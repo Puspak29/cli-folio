@@ -7,7 +7,7 @@ on:
 
 jobs:
   lint-build:
-    runs-on: ububtu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
