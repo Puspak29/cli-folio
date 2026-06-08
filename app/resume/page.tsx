@@ -17,7 +17,7 @@ export default function ResumePage() {
                         />
 
                         <p className="mt-4 text-[color:var(--terminal-white)]">
-                            If your browser doesn't display PDFs, you can{" "}
+                            If your browser doesn&apos;t display PDFs, you can{" "}
                             <a
                                 href="/resume.pdf"
                                 target="_blank"
