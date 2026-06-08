@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# cli-folio
 
-## Getting Started
+A minimal, terminal-style personal portfolio built with Next.js and TypeScript.
 
-First, run the development server:
+This project presents a developer portfolio as an interactive CLI/terminal experience in the browser. It uses a small set of focused React components to emulate a terminal interface and showcase projects, links, and quick commands.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Key Features
+
+- Terminal-like UX with interactive commands
+- Lightweight Next.js + React app (TypeScript-ready)
+- Reusable components: `Terminal`, `Monitor`, `QuickCommands`, `MatrixRain`
+- Content driven by `lib/portfolio-data.ts` and `lib/commands.ts`
+
+## Demo
+
+Run locally (instructions below) to explore the interactive portfolio at `http://localhost:3000`.
+
+## Requirements
+
+- Node.js 18+ (or the version compatible with Next.js 16)
+- npm, yarn, or pnpm
+
+## Quickstart
+
+1. Clone the repository
+
+```
+git clone <repo-url>
+cd cli-folio
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm install
+# or `yarn` / `pnpm install`
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run the development server
 
-## Learn More
+```
+npm run dev
+# open http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Build for production
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Docker
 
-## Deploy on Vercel
+Quick Docker steps to build and run this project.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Prerequisite: install Docker Desktop (or Docker Engine) on your machine.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Build the image (from repo root):
+
+```
+docker build -t cli-folio .
+```
+
+- Run the image (production/static build, serves on port 3000):
+
+```
+docker run --rm -p 3000:3000 cli-folio
+# then open http://localhost:3000
+```
+
+
+## Project Structure
+
+- `app/` — Next.js app routes and page entrypoints
+- `components/` — UI components used to build the terminal experience
+	- `Terminal.tsx`, `TerminalWrapper.tsx` — terminal UI and glue
+	- `QuickCommands.tsx` — predefined quick actions and shortcuts
+	- `MatrixRain.tsx`, `Monitor.tsx` — visual/ornamental components
+- `lib/` — small utilities and data
+	- `commands.ts` — CLI command handlers
+	- `portfolio-data.ts` — portfolio content (projects, links, metadata)
+- `public/` — static assets
+
+## Development Notes
+
+- The UI is intentionally minimal and component-driven — adapt `lib/portfolio-data.ts` to update content without changing components.
+- Commands are defined and wired in `lib/commands.ts` — add new commands by exporting handlers and mapping them into the terminal command registry.
+- Styling uses Tailwind CSS; check `postcss.config.mjs` and `tailwind.config` if you extend styles.
+
+## Linting & Formatting
+
+Run the linter with:
+
+```
+npm run lint
+```
