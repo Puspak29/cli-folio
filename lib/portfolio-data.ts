@@ -22,12 +22,12 @@ export const portfolioData = {
   },
 
   skills: {
-    languages: ["TypeScript", "JavaScript", "C/C++"],
-    "backend & systems": ["Node.js", "Express", "REST APIs", "WebSockets", "BullMQ", "JWT Authentication", "RBAC"],
+    languages: ["TypeScript", "JavaScript", "C++"],
+    "backend & systems": ["Node.js", "Express", "REST APIs", "Socket.io", "BullMQ"],
     "databases & caching": ["PostgreSQL", "MongoDB", "Redis", "Prisma ORM", "Appwrite", "Firebase"],
     frontend: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
-    "AI & APIs": ["Gemini API", "Hugging Face API"],
-    "Tools & DevOps": ["Git", "Github", "Postman", "Docker", "Linux"]
+    "AI Integration": ["LangChain", "Gemini API", "Hugging Face API"],
+    "Cloud & DevOps": ["AWS (EC2, S3, IAM, ECS)", "Docker", "Git", "Github", "CI/CD", "Linux"]
   },
 
   experience: [
@@ -60,16 +60,16 @@ export const portfolioData = {
     {
       name: "Quit-It",
       description: "An AI-powered addiction recovery companion",
-      tech: ["Next.js", "Node.js", "Express", "PostgreSQL", "Redis", "Gemini API"],
+      tech: ["Next.js", "Node.js", "Express", "Socket.io", "PostgreSQL", "Redis", "LangChain", "BullMQ"],
       github: "github.com/Puspak29/quit-it",
       live: "quit-it.vercel.app",
       stars: "null",
-      status: "active",
+      status: "live",
     },
     {
       name: "ShortyFi",
       description: "Multi-tenant URL shortener with traffic analysis",
-      tech: ["React.js", "Node.js", "Express", "MongoDB", "Redis"],
+      tech: ["React.js", "Node.js", "Express", "MongoDB", "Redis", "Github Actions", "CI/CD"],
       github: "github.com/Puspak29/short-url",
       live: "shortyfi.vercel.app",
       stars: "null",
@@ -86,7 +86,7 @@ export const portfolioData = {
     },
     {
       name: "TaskFlow",
-      description: "a modern, intuitive task management web application",
+      description: "A modern, intuitive task management web application",
       tech: ["React.js", "Firebase", "LocalStorage", "Firebase Auth"],
       github: "github.com/Puspak29/todo_app",
       live: "taskflow-eight-brown.vercel.app",
@@ -100,15 +100,14 @@ export const portfolioData = {
       degree: "B.Tech in Computer Science and Engineering",
       school: "University of Engineering and Management, Kolkata",
       period: "2022 - 2026",
-      gpa: "8.58 / 10",
-      highlights: [""],
+      gpa: "8.40 / 10",
+      highlights: ["Received Merit Scholarship"],
     },
   ],
 
   certifications: [
     { name: "Introduction to Databases by Meta", issuer: "Coursera", year: "2025" },
-    { name: "Introduction to Generative AI for Software Development by DeepLearning.AI", issuer: "Coursera", year: "2025" },
-    // { name: "Kubernetes Administrator (CKA)", issuer: "CNCF", year: "2023" },
+    { name: "Introduction to Generative AI for Software Development by DeepLearning.AI", issuer: "Coursera", year: "2025" }
   ],
 };
 
